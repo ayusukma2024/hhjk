@@ -1,0 +1,1899 @@
+<!DOCTYPE html>
+<html lang="id" class="h-full bg-slate-50">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JOGJA SMART BRANDING — Sistem Branding UMKM Berbasis AI</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts Inter & Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#0F382C',
+                            primary: '#164E3D',
+                            light: '#2D8A6E',
+                            accent: '#A3E635',
+                            mint: '#E6F4F1',
+                            gold: '#D97706'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles & Animation Effects */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        .sidebar-item-active {
+            background-color: #164E3D;
+            color: #ffffff;
+            border-right: 4px solid #A3E635;
+        }
+        .sidebar-item-active i {
+            color: #A3E635;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        /* Printable style guard */
+        @media print {
+            .no-print { display: none !important; }
+            .print-only { display: block !important; }
+        }
+    </style>
+</head>
+<body class="h-full text-slate-800 antialiased font-sans flex flex-col min-h-screen">
+
+    <!-- Global Toast Container -->
+    <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- MAIN APP CONTAINER -->
+    <div id="app" class="flex flex-col min-h-screen">
+        
+        <!-- ==================== LANDING PAGE (VIEW 0) ==================== -->
+        <section id="view-landing" class="view-section flex-1 flex flex-col">
+            <!-- Landing Header/Navbar -->
+            <nav class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex justify-between h-20 items-center">
+                        <div class="flex items-center gap-3 cursor-pointer" onclick="navigateTo('landing')">
+                            <div class="w-10 h-10 rounded-xl bg-brand-primary flex items-center justify-center text-brand-accent shadow-md">
+                                <i class="fa-solid me-0.5 fa-brain text-xl"></i>
+                            </div>
+                            <div>
+                                <span class="text-xl font-bold tracking-tight text-brand-dark block leading-none">JOGJA SMART</span>
+                                <span class="text-xs font-semibold text-brand-light tracking-wider uppercase">BRANDING AI</span>
+                            </div>
+                        </div>
+                        <div class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                            <a href="#fitur" class="text-slate-600 hover:text-brand-primary transition">Fitur Utama</a>
+                            <a href="#kategori" class="text-slate-600 hover:text-brand-primary transition">Kategori UMKM</a>
+                            <a href="#bmc" onclick="navigateTo('bmc')" class="text-slate-600 hover:text-brand-primary transition">Business Model Canvas</a>
+                            <a href="#panduan" onclick="navigateTo('help')" class="text-slate-600 hover:text-brand-primary transition">Panduan</a>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <button onclick="openAuthModal('login')" class="px-4 py-2 text-sm font-semibold text-brand-primary hover:text-brand-dark transition">Masuk</button>
+                            <button onclick="openAuthModal('register')" class="px-5 py-2.5 text-sm font-semibold text-white bg-brand-primary hover:bg-brand-dark rounded-xl shadow-lg shadow-brand-primary/20 transition transform active:scale-95">Mulai Gratis</button>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Hero Section -->
+            <div class="relative bg-gradient-to-b from-brand-mint/40 via-white to-slate-50 py-20 lg:py-28 overflow-hidden">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-primary/10 text-brand-primary text-xs font-bold uppercase tracking-wider">
+                                <i class="fa-solid fa-sparkles text-brand-gold"></i> AI Platform Khusus UMKM DIY
+                            </div>
+                            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-brand-dark leading-tight">
+                                Bangun Identitas Merek UMKM, <span class="text-brand-light">Lebih Mudah dengan AI.</span>
+                            </h1>
+                            <p class="text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                                Solusi digital terpadu untuk pelaku UMKM Kuliner, Fashion, dan Kerajinan di Yogyakarta. Hasilkan nama merek, slogan, konten sosial media, hingga strategi pemasaran instan berbasis teknologi AI cerdas.
+                            </p>
+                            <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-4">
+                                <button onclick="openAuthModal('register')" class="px-8 py-4 bg-brand-primary hover:bg-brand-dark text-white rounded-xl font-bold shadow-xl shadow-brand-primary/25 transition transform hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-3 text-lg">
+                                    <i class="fa-solid fa-wand-magic-sparkles text-brand-accent"></i> Mulai Branding Sekarang
+                                </button>
+                                <button onclick="navigateTo('bmc')" class="px-8 py-4 bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 rounded-xl font-semibold transition flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-diagram-project text-brand-primary"></i> Lihat Konsep BMC
+                                </button>
+                            </div>
+                            <!-- Stats badges -->
+                            <div class="pt-8 border-t border-slate-200 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0">
+                                <div>
+                                    <p class="text-2xl font-bold text-brand-dark">1,200+</p>
+                                    <p class="text-xs text-slate-500">UMKM Terbantu</p>
+                                </div>
+                                <div>
+                                    <p class="text-2xl font-bold text-brand-dark">15,000+</p>
+                                    <p class="text-xs text-slate-500">Konten Tergenerasi</p>
+                                </div>
+                                <div>
+                                    <p class="text-2xl font-bold text-brand-dark">98%</p>
+                                    <p class="text-xs text-slate-500">Kepuasan Pengguna</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-5">
+                            <div class="relative mx-auto max-w-md lg:max-w-none">
+                                <div class="absolute -top-6 -left-6 w-72 h-72 bg-brand-accent/20 rounded-full filter blur-3xl opacity-70"></div>
+                                <div class="absolute -bottom-6 -right-6 w-72 h-72 bg-brand-light/20 rounded-full filter blur-3xl opacity-70"></div>
+                                <div class="relative bg-white rounded-3xl p-6 shadow-2xl border border-slate-100 space-y-4">
+                                    <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-brand-primary">
+                                                <i class="fa-solid fa-store"></i>
+                                            </div>
+                                            <div>
+                                                <h4 class="font-bold text-sm text-slate-800">Gudeg Wijilan AI Assistant</h4>
+                                                <p class="text-xs text-slate-400">Kategori: Kuliner Jogja</p>
+                                            </div>
+                                        </div>
+                                        <span class="px-2.5 py-1 bg-green-100 text-green-700 rounded-full text-xs font-semibold">Aktif</span>
+                                    </div>
+                                    <div class="bg-slate-50 rounded-2xl p-4 text-xs space-y-3 font-mono">
+                                        <div class="p-3 bg-white rounded-xl shadow-sm border border-slate-100">
+                                            <span class="text-brand-light font-bold">✨ Slogan AI:</span>
+                                            <p class="text-slate-700 mt-1 font-sans">"Gudeg Legendaris Rasa Otentik, Warisan Tradisi Jogja Masa Kini."</p>
+                                        </div>
+                                        <div class="p-3 bg-white rounded-xl shadow-sm border border-slate-100">
+                                            <span class="text-brand-light font-bold">📲 IG Caption AI:</span>
+                                            <p class="text-slate-700 mt-1 font-sans">"Nikmati kelezatan rempah khas Jogja dalam setiap suapan. Siap menemani momen kumpul keluarga! #KulinerJogja #GudegOtentik"</p>
+                                        </div>
+                                    </div>
+                                    <div class="pt-2 text-center">
+                                        <button onclick="openAuthModal('register')" class="w-full py-3 bg-brand-mint text-brand-dark rounded-xl font-bold text-sm hover:bg-brand-light hover:text-white transition">Coba Generator Sekarang &rarr;</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Grid Section -->
+            <section id="fitur" class="py-20 bg-white border-t border-slate-100">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-3xl mx-auto mb-16">
+                        <h2 class="text-xs font-bold uppercase tracking-widest text-brand-light mb-2">Fitur Unggulan</h2>
+                        <p class="text-3xl font-extrabold text-brand-dark">Semua Solusi Branding UMKM dalam Satu Platform</p>
+                        <p class="text-slate-600 mt-3">Dirancang khusus untuk mendukung akselerasi digital usaha lokal Daerah Istimewa Yogyakarta.</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                        <div class="p-6 bg-slate-50 hover:bg-white rounded-2xl border border-slate-200 hover:shadow-xl transition duration-300">
+                            <div class="w-12 h-12 rounded-xl bg-brand-primary text-brand-accent flex items-center justify-center text-xl mb-4">
+                                <i class="fa-solid fa-compass-drafting"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-800 mb-2">AI Branding Assistant</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">Rekomendasi nama brand, slogan, konsep visual, palet warna, dan USP yang unik untuk produk Anda.</p>
+                        </div>
+                        <div class="p-6 bg-slate-50 hover:bg-white rounded-2xl border border-slate-200 hover:shadow-xl transition duration-300">
+                            <div class="w-12 h-12 rounded-xl bg-brand-primary text-brand-accent flex items-center justify-center text-xl mb-4">
+                                <i class="fa-solid fa-pen-nib"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-800 mb-2">AI Content Creator</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">Buat ide caption Instagram, script TikTok, pesan promosi WA, dan copywriting promosi dalam hitungan detik.</p>
+                        </div>
+                        <div class="p-6 bg-slate-50 hover:bg-white rounded-2xl border border-slate-200 hover:shadow-xl transition duration-300">
+                            <div class="w-12 h-12 rounded-xl bg-brand-primary text-brand-accent flex items-center justify-center text-xl mb-4">
+                                <i class="fa-solid fa-store"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-800 mb-2">Katalog Digital</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">Susun katalog produk usaha Anda secara profesional, lengkap dengan deskripsi harga dan keunggulan produk.</p>
+                        </div>
+                        <div class="p-6 bg-slate-50 hover:bg-white rounded-2xl border border-slate-200 hover:shadow-xl transition duration-300">
+                            <div class="w-12 h-12 rounded-xl bg-brand-primary text-brand-accent flex items-center justify-center text-xl mb-4">
+                                <i class="fa-solid fa-chart-line"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-800 mb-2">Strategi & Kalender AI</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">Rekomendasi taktik pemasaran digital, strategi diskon, serta kalender konten mingguan otomatis.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Kategori UMKM Section -->
+            <section id="kategori" class="py-20 bg-slate-50">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-3xl mx-auto mb-16">
+                        <h2 class="text-xs font-bold uppercase tracking-widest text-brand-light mb-2">Sektor Unggulan DIY</h2>
+                        <p class="text-3xl font-extrabold text-brand-dark">Disesuaikan untuk Karakteristik Usaha Anda</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm text-center hover:-translate-y-1 transition">
+                            <div class="w-16 h-16 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center text-2xl mx-auto mb-4">
+                                <i class="fa-solid fa-bowl-food"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-800 mb-2">Kuliner Jogja</h3>
+                            <p class="text-slate-600 text-sm">Gudeg, bakpia, olahan makanan tradisional, cafe, hingga snack kekinian khas Nusantara.</p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm text-center hover:-translate-y-1 transition">
+                            <div class="w-16 h-16 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center text-2xl mx-auto mb-4">
+                                <i class="fa-solid fa-shirt"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-800 mb-2">Fashion & Batik</h3>
+                            <p class="text-slate-600 text-sm">Batik kontemporer, lurik tradisional, pakaian muslim, hingga aksesoris fashion lokal.</p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm text-center hover:-translate-y-1 transition">
+                            <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl mx-auto mb-4">
+                                <i class="fa-solid fa-hands-holding-circle"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-800 mb-2">Kerajinan (Craft)</h3>
+                            <p class="text-slate-600 text-sm">Kerajinan perak Kotagede, gerabah Kasongan, seni kayu, kulit, dan pernak-pernik khas.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Footer Landing -->
+            <footer class="bg-brand-dark text-white py-12 mt-auto border-t border-brand-primary">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8">
+                    <div class="md:col-span-2 space-y-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-brand-primary flex items-center justify-center text-brand-accent">
+                                <i class="fa-solid fa-brain"></i>
+                            </div>
+                            <span class="text-lg font-bold tracking-tight">JOGJA SMART BRANDING</span>
+                        </div>
+                        <p class="text-slate-300 text-sm max-w-md">
+                            Platform pendampingan digital dan kecerdasan buatan untuk meningkatkan daya saing serta kreativitas identitas merek UMKM Daerah Istimewa Yogyakarta.
+                        </p>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold mb-4 text-brand-accent">Navigasi Fitur</h4>
+                        <ul class="space-y-2 text-sm text-slate-300">
+                            <li><a href="#" onclick="openAuthModal('login')" class="hover:text-white">AI Branding Assistant</a></li>
+                            <li><a href="#" onclick="openAuthModal('login')" class="hover:text-white">AI Content Creator</a></li>
+                            <li><a href="#" onclick="openAuthModal('login')" class="hover:text-white">Katalog Produk</a></li>
+                            <li><a href="#" onclick="navigateTo('bmc')" class="hover:text-white">Business Model Canvas</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold mb-4 text-brand-accent">Kontak & Informasi</h4>
+                        <p class="text-xs text-slate-300 leading-relaxed mb-3">
+                            Dukungan Pemetaan UMKM DIY<br>Yogyakarta, Indonesia
+                        </p>
+                        <button onclick="navigateTo('help')" class="px-4 py-2 bg-brand-primary hover:bg-brand-light text-white text-xs font-semibold rounded-lg transition">
+                            <i class="fa-brands fa-whatsapp text-green-400 mr-1"></i> Bantuan & Konsultasi
+                        </button>
+                    </div>
+                </div>
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 mt-8 border-t border-brand-primary/50 text-center text-xs text-slate-400">
+                    &copy; 2026 JOGJA SMART BRANDING — Platform Inovasi AI UMKM DIY. All rights reserved.
+                </div>
+            </footer>
+        </section>
+
+
+        <!-- ==================== MAIN DASHBOARD LAYOUT (AUTHENTICATED) ==================== -->
+        <div id="app-dashboard-wrapper" class="hidden flex-1 flex flex-col md:flex-row min-h-screen bg-slate-50">
+            
+            <!-- Sidebar Navigation -->
+            <aside id="sidebar" class="w-full md:w-64 bg-brand-dark text-white flex-shrink-0 flex flex-col justify-between border-r border-slate-800 transition-all duration-300 z-30">
+                <div>
+                    <!-- Sidebar Logo Header -->
+                    <div class="p-5 flex items-center justify-between border-b border-brand-primary/40">
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-brand-primary flex items-center justify-center text-brand-accent">
+                                <i class="fa-solid fa-brain"></i>
+                            </div>
+                            <div class="overflow-hidden">
+                                <h2 class="font-bold text-sm tracking-tight text-white leading-none">JOGJA SMART</h2>
+                                <span class="text-[10px] font-semibold text-brand-accent tracking-widest uppercase">BRANDING AI</span>
+                            </div>
+                        </div>
+                        <button id="mobile-sidebar-toggle" onclick="toggleSidebarMobile()" class="md:hidden text-slate-400 hover:text-white">
+                            <i class="fa-solid fa-xmark text-lg"></i>
+                        </button>
+                    </div>
+
+                    <!-- User Mini Profile -->
+                    <div class="p-4 mx-3 my-3 bg-brand-primary/40 rounded-xl border border-brand-primary/60 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-brand-accent text-brand-dark font-bold flex items-center justify-center text-sm flex-shrink-0" id="sidebar-user-avatar">
+                            UM
+                        </div>
+                        <div class="overflow-hidden">
+                            <p class="font-semibold text-xs text-white truncate" id="sidebar-user-name">Nama Pemilik</p>
+                            <p class="text-[11px] text-brand-accent truncate" id="sidebar-business-name">Nama Usaha</p>
+                        </div>
+                    </div>
+
+                    <!-- Navigation Links -->
+                    <nav class="px-3 space-y-1 text-xs font-medium mt-2">
+                        <button onclick="navigateTo('dashboard')" id="nav-dashboard" class="sidebar-btn w-full flex items-center gap-3 px-3 py-3 rounded-xl hover:bg-brand-primary transition text-left text-slate-300">
+                            <i class="fa-solid fa-chart-pie text-base w-5 text-center"></i>
+                            <span>Dashboard Utama</span>
+                        </button>
+                        <button onclick="navigateTo('ai-branding')" id="nav-ai-branding" class="sidebar-btn w-full flex items-center gap-3 px-3 py-3 rounded-xl hover:bg-brand-primary transition text-left text-slate-300">
+                            <i class="fa-solid fa-wand-magic-sparkles text-base w-5 text-center"></i>
+                            <span>AI Branding Assistant</span>
+                        </button>
+                        <button onclick="navigateTo('ai-content')" id="nav-ai-content" class="sidebar-btn w-full flex items-center gap-3 px-3 py-3 rounded-xl hover:bg-brand-primary transition text-left text-slate-300">
+                            <i class="fa-solid fa-pen-nib text-base w-5 text-center"></i>
+                            <span>AI Content Creator</span>
+                        </button>
+                        <button onclick="navigateTo('products')" id="nav-products" class="sidebar-btn w-full flex items-center gap-3 px-3 py-3 rounded-xl hover:bg-brand-primary transition text-left text-slate-300">
+                            <i class="fa-solid fa-boxes-stacked text-base w-5 text-center"></i>
+                            <span>Katalog Produk</span>
+                        </button>
+                        <button onclick="navigateTo('marketing')" id="nav-marketing" class="sidebar-btn w-full flex items-center gap-3 px-3 py-3 rounded-xl hover:bg-brand-primary transition text-left text-slate-300">
+                            <i class="fa-solid fa-bullhorn text-base w-5 text-center"></i>
+                            <span>Strategi Pemasaran</span>
+                        </button>
+                        <button onclick="navigateTo('progress')" id="nav-progress" class="sidebar-btn w-full flex items-center gap-3 px-3 py-3 rounded-xl hover:bg-brand-primary transition text-left text-slate-300">
+                            <i class="fa-solid fa-bars-progress text-base w-5 text-center"></i>
+                            <span>Branding Progress</span>
+                        </button>
+                        <button onclick="navigateTo('profile')" id="nav-profile" class="sidebar-btn w-full flex items-center gap-3 px-3 py-3 rounded-xl hover:bg-brand-primary transition text-left text-slate-300">
+                            <i class="fa-solid fa-store text-base w-5 text-center"></i>
+                            <span>Profil Bisnis</span>
+                        </button>
+                        <button onclick="navigateTo('bmc')" id="nav-bmc" class="sidebar-btn w-full flex items-center gap-3 px-3 py-3 rounded-xl hover:bg-brand-primary transition text-left text-slate-300">
+                            <i class="fa-solid fa-diagram-project text-base w-5 text-center"></i>
+                            <span>Business Model Canvas</span>
+                        </button>
+                        <button onclick="navigateTo('help')" id="nav-help" class="sidebar-btn w-full flex items-center gap-3 px-3 py-3 rounded-xl hover:bg-brand-primary transition text-left text-slate-300">
+                            <i class="fa-solid fa-circle-question text-base w-5 text-center"></i>
+                            <span>Panduan & WA</span>
+                        </button>
+                    </nav>
+                </div>
+
+                <!-- Bottom Logout Button -->
+                <div class="p-3 border-t border-brand-primary/40">
+                    <button onclick="handleLogout()" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-red-300 hover:bg-red-950/40 hover:text-red-200 transition text-xs font-semibold">
+                        <i class="fa-solid fa-right-from-bracket text-sm"></i>
+                        <span>Keluar Akun</span>
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Dashboard Content Container -->
+            <main class="flex-1 flex flex-col min-w-0 overflow-y-auto">
+                <!-- Topbar Header -->
+                <header class="bg-white border-b border-slate-200 px-4 py-3 sm:px-6 flex items-center justify-between sticky top-0 z-20 shadow-sm">
+                    <div class="flex items-center gap-3">
+                        <button onclick="toggleSidebarMobile()" class="md:hidden text-slate-600 hover:text-brand-primary p-2">
+                            <i class="fa-solid fa-bars text-xl"></i>
+                        </button>
+                        <h1 id="page-title" class="text-lg font-bold text-slate-800">Dashboard Utama</h1>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span id="header-category-badge" class="hidden sm:inline-block px-3 py-1 bg-brand-mint text-brand-dark rounded-full text-xs font-semibold border border-brand-light/30">
+                            -
+                        </span>
+                        <button onclick="navigateTo('profile')" class="p-2 text-slate-500 hover:text-brand-primary transition">
+                            <i class="fa-solid fa-gear text-lg"></i>
+                        </button>
+                    </div>
+                </header>
+
+                <!-- DYNAMIC VIEW PAGES INSIDE DASHBOARD -->
+                <div class="p-4 sm:p-6 lg:p-8 flex-1">
+                    
+                    <!-- 1. VIEW DASHBOARD -->
+                    <div id="view-dashboard" class="dashboard-page space-y-6 hidden">
+                        <!-- Greeting Banner -->
+                        <div class="bg-gradient-to-r from-brand-dark via-brand-primary to-brand-light text-white p-6 rounded-2xl shadow-lg relative overflow-hidden">
+                            <div class="relative z-10 space-y-2 max-w-2xl">
+                                <span class="px-3 py-1 bg-white/20 text-brand-accent rounded-full text-xs font-bold uppercase tracking-wider">Selamat Datang</span>
+                                <h2 class="text-2xl sm:text-3xl font-extrabold" id="dash-greeting">Halo, Pemilik UMKM!</h2>
+                                <p class="text-slate-200 text-sm">
+                                    Platform AI JOGJA SMART BRANDING siap membantumu mengembangkan identitas produk <span id="dash-business-name-badge" class="font-semibold text-brand-accent"></span> menuju pasar nasional.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Grid Summary & Progress -->
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                            <!-- Progress Branding Card -->
+                            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <h3 class="font-bold text-slate-800 text-sm">Kelengkapan Branding</h3>
+                                    <span class="text-xs font-bold text-brand-light" id="dash-progress-text">0%</span>
+                                </div>
+                                <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden">
+                                    <div id="dash-progress-bar" class="bg-brand-light h-3 rounded-full transition-all duration-500" style="width: 0%"></div>
+                                </div>
+                                <p class="text-xs text-slate-500" id="dash-progress-desc">Lengkapi identitas merek & produk untuk meningkatkan skor profesionalisme usaha Anda.</p>
+                                <button onclick="navigateTo('ai-branding')" class="w-full py-2.5 bg-brand-mint hover:bg-brand-light hover:text-white text-brand-dark font-bold rounded-xl text-xs transition">
+                                    Tingkatkan Branding Now &rarr;
+                                </button>
+                            </div>
+
+                            <!-- Stat Cards -->
+                            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-4">
+                                <div class="w-14 h-14 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-2xl font-bold flex-shrink-0">
+                                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-semibold text-slate-500 uppercase">Konten AI Dibuat</p>
+                                    <p class="text-2xl font-extrabold text-slate-800" id="dash-stat-contents">0</p>
+                                    <p class="text-[11px] text-slate-400 mt-1">Slogan, Caption & WA Promos</p>
+                                </div>
+                            </div>
+
+                            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-4">
+                                <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-2xl font-bold flex-shrink-0">
+                                    <i class="fa-solid fa-box"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-semibold text-slate-500 uppercase">Produk di Katalog</p>
+                                    <p class="text-2xl font-extrabold text-slate-800" id="dash-stat-products">0</p>
+                                    <p class="text-[11px] text-slate-400 mt-1">Item Siap Dipromosikan</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Actions Grid -->
+                        <div class="space-y-3">
+                            <h3 class="font-bold text-slate-800 text-sm">Aksi Cepat Branding</h3>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                                <button onclick="navigateTo('ai-branding')" class="p-4 bg-white rounded-xl border border-slate-200 hover:border-brand-light shadow-sm hover:shadow transition text-center space-y-2">
+                                    <i class="fa-solid fa-compass-drafting text-brand-primary text-2xl"></i>
+                                    <p class="text-xs font-bold text-slate-800">Generate Identitas</p>
+                                </button>
+                                <button onclick="navigateTo('ai-content')" class="p-4 bg-white rounded-xl border border-slate-200 hover:border-brand-light shadow-sm hover:shadow transition text-center space-y-2">
+                                    <i class="fa-solid fa-pen-nib text-brand-primary text-2xl"></i>
+                                    <p class="text-xs font-bold text-slate-800">Buat Konten Sosmed</p>
+                                </button>
+                                <button onclick="navigateTo('products')" class="p-4 bg-white rounded-xl border border-slate-200 hover:border-brand-light shadow-sm hover:shadow transition text-center space-y-2">
+                                    <i class="fa-solid fa-plus text-brand-primary text-2xl"></i>
+                                    <p class="text-xs font-bold text-slate-800">Tambah Produk</p>
+                                </button>
+                                <button onclick="navigateTo('marketing')" class="p-4 bg-white rounded-xl border border-slate-200 hover:border-brand-light shadow-sm hover:shadow transition text-center space-y-2">
+                                    <i class="fa-solid fa-calendar-days text-brand-primary text-2xl"></i>
+                                    <p class="text-xs font-bold text-slate-800">Jadwal Konten</p>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Recent AI Generations Table -->
+                        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                            <div class="p-5 border-b border-slate-100 flex items-center justify-between">
+                                <h3 class="font-bold text-slate-800 text-sm">Riwayat Pekerjaan Branding</h3>
+                                <button onclick="navigateTo('ai-content')" class="text-xs font-semibold text-brand-light hover:underline">Buat Baru &rarr;</button>
+                            </div>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left text-xs text-slate-600">
+                                    <thead class="bg-slate-50 text-slate-500 font-semibold border-b border-slate-100">
+                                        <tr>
+                                            <th class="p-3.5">Jenis Konten</th>
+                                            <th class="p-3.5">Hasil / Snippet</th>
+                                            <th class="p-3.5">Tanggal</th>
+                                            <th class="p-3.5 text-right">Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="dash-history-table">
+                                        <!-- Dynamic JS insertion -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- 2. VIEW AI BRANDING ASSISTANT -->
+                    <div id="view-ai-branding" class="dashboard-page space-y-6 hidden">
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                            <div class="max-w-2xl space-y-1 mb-6">
+                                <h2 class="text-xl font-bold text-slate-800">AI Branding Assistant</h2>
+                                <p class="text-slate-500 text-xs">Masukkan detail usaha Anda. Generator AI kami akan memformulasikan identitas merek, tagline, warna visual, dan keunikan produk secara otomatis.</p>
+                            </div>
+
+                            <form id="form-branding-ai" onsubmit="handleGenerateBranding(event)" class="space-y-4">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">Nama Produk / Usaha</label>
+                                        <input type="text" id="ai-brand-name" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-brand-primary outline-none" placeholder="Contoh: Bakpia Pathok 88">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">Kategori Usaha</label>
+                                        <select id="ai-brand-category" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-brand-primary outline-none">
+                                            <option value="Kuliner">Kuliner</option>
+                                            <option value="Fashion">Fashion & Batik</option>
+                                            <option value="Kerajinan">Kerajinan (Craft)</option>
+                                            <option value="Lainnya">Lainnya</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">Target Konsumen</label>
+                                        <input type="text" id="ai-brand-target" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-brand-primary outline-none" placeholder="Contoh: Wisatawan, Mahasiswa, Ibu Rumah Tangga">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">Karakter / Vibe Merek</label>
+                                        <input type="text" id="ai-brand-vibe" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-brand-primary outline-none" placeholder="Contoh: Otentik, Modern, Elegan, Ramah Lingkungan">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Keunggulan Utama Produk</label>
+                                    <textarea id="ai-brand-strengths" rows="2" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-brand-primary outline-none" placeholder="Contoh: Resep warisan 3 generasi, tanpa pengawet, kemasan ramah lingkungan"></textarea>
+                                </div>
+                                <div class="flex gap-3">
+                                    <button type="submit" id="btn-generate-branding" class="px-6 py-3 bg-brand-primary hover:bg-brand-dark text-white rounded-xl font-bold text-xs shadow-md transition flex items-center gap-2">
+                                        <i class="fa-solid fa-wand-magic-sparkles text-brand-accent"></i> Generate Branding
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Result Section AI Branding -->
+                        <div id="ai-branding-result-box" class="hidden bg-white p-6 rounded-2xl border border-brand-light/30 shadow-md space-y-6">
+                            <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                                <div>
+                                    <span class="text-[10px] font-bold text-brand-light uppercase tracking-widest">Hasil Generator AI</span>
+                                    <h3 class="text-lg font-bold text-slate-800">Rekomendasi Identitas Merek</h3>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <button onclick="copyBrandingResult()" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-semibold transition">
+                                        <i class="fa-regular fa-copy mr-1"></i> Salin Semua
+                                    </button>
+                                    <button onclick="exportBrandingTXT()" class="px-3 py-1.5 bg-brand-mint text-brand-dark hover:bg-brand-light hover:text-white rounded-lg text-xs font-semibold transition">
+                                        <i class="fa-solid fa-download mr-1"></i> Unduh TXT
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="space-y-4">
+                                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+                                        <span class="text-xs font-bold text-slate-500 uppercase">Ide Nama Merek Alt:</span>
+                                        <p id="res-brand-names" class="text-sm font-semibold text-brand-dark mt-1"></p>
+                                    </div>
+                                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+                                        <span class="text-xs font-bold text-slate-500 uppercase">Slogan / Tagline Usaha:</span>
+                                        <p id="res-brand-slogan" class="text-sm font-bold text-brand-primary mt-1 italic"></p>
+                                    </div>
+                                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+                                        <span class="text-xs font-bold text-slate-500 uppercase">Keunikan / USP:</span>
+                                        <p id="res-brand-usp" class="text-xs text-slate-700 mt-1 leading-relaxed"></p>
+                                    </div>
+                                </div>
+
+                                <div class="space-y-4">
+                                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+                                        <span class="text-xs font-bold text-slate-500 uppercase">Konsep Identitas Merek:</span>
+                                        <p id="res-brand-concept" class="text-xs text-slate-700 mt-1 leading-relaxed"></p>
+                                    </div>
+                                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+                                        <span class="text-xs font-bold text-slate-500 uppercase">Rekomendasi Warna Merek (Visual Palette):</span>
+                                        <div id="res-brand-colors" class="flex items-center gap-3 mt-3">
+                                            <!-- Dynamic Color Swatches -->
+                                        </div>
+                                    </div>
+                                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+                                        <span class="text-xs font-bold text-slate-500 uppercase">Deskripsi Singkat Produk:</span>
+                                        <p id="res-brand-desc" class="text-xs text-slate-700 mt-1 leading-relaxed"></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- 3. VIEW AI CONTENT CREATOR -->
+                    <div id="view-ai-content" class="dashboard-page space-y-6 hidden">
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+                            <div class="max-w-2xl space-y-1">
+                                <h2 class="text-xl font-bold text-slate-800">AI Content Creator</h2>
+                                <p class="text-slate-500 text-xs">Pilih jenis media promosi dan hasilkan copywriting siap pakai untuk media sosial UMKM Anda.</p>
+                            </div>
+
+                            <form id="form-content-ai" onsubmit="handleGenerateContent(event)" class="space-y-4">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">Jenis Konten Promosi</label>
+                                        <select id="ai-content-type" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-brand-primary outline-none">
+                                            <option value="ig_caption">Caption Instagram</option>
+                                            <option value="tiktok_script">Script TikTok / Reels</option>
+                                            <option value="wa_promo">Pesan Promosi WhatsApp</option>
+                                            <option value="product_desc">Deskripsi Produk Olshop</option>
+                                            <option value="video_idea">Ide Video Promosi Kreatif</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">Nama Produk / Promo</label>
+                                        <input type="text" id="ai-content-product" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-brand-primary outline-none" placeholder="Contoh: Batik Lurik Modern / Promo Diskon Akhir Pekan">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Tujuan / Highlight Utama Promosi</label>
+                                    <textarea id="ai-content-goal" rows="2" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-brand-primary outline-none" placeholder="Contoh: Diskon 20%, Gratis Ongkir Jogja, Bahan Nyaman Adem"></textarea>
+                                </div>
+                                <button type="submit" class="px-6 py-3 bg-brand-primary hover:bg-brand-dark text-white rounded-xl font-bold text-xs shadow-md transition flex items-center gap-2">
+                                    <i class="fa-solid fa-pen-nib text-brand-accent"></i> Hasilkan Konten Promosi
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- Result Section Content Creator -->
+                        <div id="ai-content-result-box" class="hidden bg-white p-6 rounded-2xl border border-slate-200 shadow-md space-y-4">
+                            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                                <h3 class="font-bold text-slate-800 text-sm" id="res-content-title">Hasil Copywriting AI</h3>
+                                <button onclick="copyContentResult()" class="px-3 py-1.5 bg-brand-mint text-brand-dark hover:bg-brand-light hover:text-white rounded-lg text-xs font-semibold transition">
+                                    <i class="fa-regular fa-copy mr-1"></i> Salin Konten
+                                </button>
+                            </div>
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                                <textarea id="res-content-text" rows="8" class="w-full bg-transparent border-none text-xs text-slate-700 leading-relaxed outline-none resize-y"></textarea>
+                            </div>
+                            <p class="text-[11px] text-slate-400 italic">*Anda dapat mengedit teks langsung pada kotak di atas sebelum menyalin.</p>
+                        </div>
+                    </div>
+
+
+                    <!-- 4. VIEW KATALOG PRODUK (CRUD) -->
+                    <div id="view-products" class="dashboard-page space-y-6 hidden">
+                        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                            <div>
+                                <h2 class="text-xl font-bold text-slate-800">Katalog Produk Digital</h2>
+                                <p class="text-slate-500 text-xs">Kelola daftar produk usaha UMKM Anda untuk bahan branding dan etalase digital.</p>
+                            </div>
+                            <button onclick="openProductModal()" class="px-4 py-2.5 bg-brand-primary hover:bg-brand-dark text-white rounded-xl font-bold text-xs shadow transition flex items-center gap-2">
+                                <i class="fa-solid fa-plus"></i> Tambah Produk Baru
+                            </button>
+                        </div>
+
+                        <!-- Product List Grid -->
+                        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <!-- Dynamic JS Cards Insertion -->
+                        </div>
+                    </div>
+
+
+                    <!-- 5. VIEW STRATEGI PEMASARAN -->
+                    <div id="view-marketing" class="dashboard-page space-y-6 hidden">
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <h2 class="text-xl font-bold text-slate-800">Strategi Pemasaran & Matriks Konten</h2>
+                                    <p class="text-slate-500 text-xs">Rekomendasi taktik penjualan digital dan jadwal promosi 7 hari berbasis sektor UMKM Anda.</p>
+                                </div>
+                                <button onclick="renderMarketingStrategy()" class="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-semibold transition">
+                                    <i class="fa-solid fa-rotate mr-1"></i> Perbarui Strategi
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Marketing Recommendation Cards -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                                <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-lg">
+                                    <i class="fa-solid fa-share-nodes"></i>
+                                </div>
+                                <h3 class="font-bold text-slate-800 text-sm">Kanal Media Sosial Utama</h3>
+                                <p class="text-xs text-slate-600 leading-relaxed" id="mkt-channels">Loading...</p>
+                            </div>
+                            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                                <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-lg">
+                                    <i class="fa-solid fa-tags"></i>
+                                </div>
+                                <h3 class="font-bold text-slate-800 text-sm">Ide Program Promosi Diskon</h3>
+                                <p class="text-xs text-slate-600 leading-relaxed" id="mkt-promo-ideas">Loading...</p>
+                            </div>
+                            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg">
+                                    <i class="fa-solid fa-chart-line"></i>
+                                </div>
+                                <h3 class="font-bold text-slate-800 text-sm">Taktik Penjualan Lokal Jogja</h3>
+                                <p class="text-xs text-slate-600 leading-relaxed" id="mkt-tactics">Loading...</p>
+                            </div>
+                        </div>
+
+                        <!-- 7-Day Content Calendar Matrix -->
+                        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
+                            <h3 class="font-bold text-slate-800 text-sm">Jadwal Matriks Konten Promosi Mingguan (7 Hari)</h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3 text-xs" id="mkt-calendar-matrix">
+                                <!-- Dynamic 7 days cards -->
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- 6. VIEW BRANDING PROGRESS -->
+                    <div id="view-progress" class="dashboard-page space-y-6 hidden">
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+                            <div>
+                                <h2 class="text-xl font-bold text-slate-800">Branding Progress & Roadmap</h2>
+                                <p class="text-slate-500 text-xs">Pantau metrik kesiapan branding dan langkah selanjutnya untuk peningkatan performa UMKM.</p>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                <div class="p-5 bg-slate-50 rounded-2xl border border-slate-200 space-y-2 text-center">
+                                    <span class="text-xs font-semibold text-slate-500 uppercase">Kelengkapan Profil</span>
+                                    <p class="text-3xl font-extrabold text-brand-primary" id="prog-profile-pct">0%</p>
+                                </div>
+                                <div class="p-5 bg-slate-50 rounded-2xl border border-slate-200 space-y-2 text-center">
+                                    <span class="text-xs font-semibold text-slate-500 uppercase">Total Produk Diunggah</span>
+                                    <p class="text-3xl font-extrabold text-brand-dark" id="prog-prod-count">0 Item</p>
+                                </div>
+                                <div class="p-5 bg-slate-50 rounded-2xl border border-slate-200 space-y-2 text-center">
+                                    <span class="text-xs font-semibold text-slate-500 uppercase">Aktivitas AI Generated</span>
+                                    <p class="text-3xl font-extrabold text-brand-light" id="prog-ai-count">0 Kali</p>
+                                </div>
+                            </div>
+
+                            <!-- Roadmap Steps Checklist -->
+                            <div class="space-y-4 pt-4 border-t border-slate-100">
+                                <h3 class="font-bold text-slate-800 text-sm">Tahapan Roadmap Branding Digital UMKM</h3>
+                                <div class="space-y-3" id="roadmap-steps-list">
+                                    <!-- Dynamic Roadmap Items -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- 7. VIEW BUSINESS PROFILE -->
+                    <div id="view-profile" class="dashboard-page space-y-6 hidden">
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm max-w-3xl space-y-6">
+                            <div>
+                                <h2 class="text-xl font-bold text-slate-800">Profil Bisnis UMKM</h2>
+                                <p class="text-slate-500 text-xs">Perbarui informasi dasar usaha Anda untuk sinkronisasi generator AI.</p>
+                            </div>
+
+                            <form id="form-business-profile" onsubmit="handleSaveProfile(event)" class="space-y-4">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">Nama Pemilik Usaha</label>
+                                        <input type="text" id="prof-owner" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-brand-primary outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">Nama Usaha / Brand</label>
+                                        <input type="text" id="prof-business" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-brand-primary outline-none">
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">Kategori Usaha</label>
+                                        <select id="prof-category" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-brand-primary outline-none">
+                                            <option value="Kuliner">Kuliner</option>
+                                            <option value="Fashion">Fashion</option>
+                                            <option value="Kerajinan">Kerajinan (Craft)</option>
+                                            <option value="Lainnya">Lainnya</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">Nomor WhatsApp Usaha</label>
+                                        <input type="text" id="prof-wa" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-brand-primary outline-none">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Alamat Usaha di DIY</label>
+                                    <input type="text" id="prof-address" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-brand-primary outline-none" placeholder="Contoh: Jl. Malioboro No. 45, Yogyakarta">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Deskripsi Singkat Usaha</label>
+                                    <textarea id="prof-desc" rows="3" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-brand-primary outline-none" placeholder="Jelaskan sejarah singkat atau konsep usaha Anda..."></textarea>
+                                </div>
+                                <button type="submit" class="px-6 py-2.5 bg-brand-primary hover:bg-brand-dark text-white rounded-xl font-bold text-xs shadow transition">
+                                    Simpan Perubahan Profil
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+
+                    <!-- 8. VIEW BUSINESS MODEL CANVAS (9-BOX GRID) -->
+                    <div id="view-bmc" class="dashboard-page space-y-6 hidden">
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                            <div>
+                                <h2 class="text-xl font-bold text-slate-800">Business Model Canvas (BMC)</h2>
+                                <p class="text-slate-500 text-xs">Kerangka strategi bisnis 9 komponen platform JOGJA SMART BRANDING berbasis pemetaan UMKM DIY.</p>
+                            </div>
+
+                            <!-- 9 Box Canvas Grid Layout -->
+                            <div class="grid grid-cols-1 md:grid-cols-5 gap-4 text-xs">
+                                
+                                <!-- Col 1: Key Partners -->
+                                <div class="bg-emerald-50/60 p-4 rounded-xl border border-emerald-200 space-y-2">
+                                    <div class="flex items-center gap-2 font-bold text-emerald-900">
+                                        <i class="fa-solid fa-handshake"></i>
+                                        <h4>1. Key Partners</h4>
+                                    </div>
+                                    <ul class="list-disc pl-4 text-slate-700 space-y-1 leading-relaxed">
+                                        <li>Dinas Koperasi & UKM DIY</li>
+                                        <li>Komunitas Pengrajin & Asosiasi UMKM</li>
+                                        <li>Penyedia Layanan AI & Cloud</li>
+                                        <li>Fotografer & Desainer Lokal</li>
+                                        <li>Marketplace & Lembaga Keuangan</li>
+                                    </ul>
+                                </div>
+
+                                <!-- Col 2: Key Activities & Key Resources -->
+                                <div class="space-y-4 flex flex-col">
+                                    <div class="bg-blue-50/60 p-4 rounded-xl border border-blue-200 space-y-2 flex-1">
+                                        <div class="flex items-center gap-2 font-bold text-blue-900">
+                                            <i class="fa-solid fa-list-check"></i>
+                                            <h4>2. Key Activities</h4>
+                                        </div>
+                                        <ul class="list-disc pl-4 text-slate-700 space-y-1 leading-relaxed">
+                                            <li>Pemetaan Produk UMKM</li>
+                                            <li>Pengembangan Identitas Merek AI</li>
+                                            <li>Pembuatan Konten Promosi</li>
+                                            <li>Pengelolaan Media Sosial</li>
+                                            <li>Analisis Pemasaran Digital</li>
+                                        </ul>
+                                    </div>
+                                    <div class="bg-amber-50/60 p-4 rounded-xl border border-amber-200 space-y-2 flex-1">
+                                        <div class="flex items-center gap-2 font-bold text-amber-900">
+                                            <i class="fa-solid fa-cubes"></i>
+                                            <h4>6. Key Resources</h4>
+                                        </div>
+                                        <ul class="list-disc pl-4 text-slate-700 space-y-1 leading-relaxed">
+                                            <li>Platform Algoritma AI</li>
+                                            <li>Perangkat Infrastructure Digital</li>
+                                            <li>Data Produk & Preferensi Pasar</li>
+                                            <li>Tenaga Pengelola & Mentor</li>
+                                            <li>Template Desain Promosi</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <!-- Col 3: Value Propositions -->
+                                <div class="bg-brand-mint/60 p-4 rounded-xl border border-brand-light/30 space-y-2">
+                                    <div class="flex items-center gap-2 font-bold text-brand-dark">
+                                        <i class="fa-solid fa-gem"></i>
+                                        <h4>3. Value Propositions</h4>
+                                    </div>
+                                    <ul class="list-disc pl-4 text-slate-700 space-y-1 leading-relaxed">
+                                        <li>Layanan branding UMKM praktis & terjangkau</li>
+                                        <li>Mudah digunakan bagi non-teknis</li>
+                                        <li>Hasil generator AI instan & otentik Jogja</li>
+                                        <li>Pendampingan digital berkelanjutan</li>
+                                        <li>Integrasi katalog & strategi sosial media</li>
+                                    </ul>
+                                </div>
+
+                                <!-- Col 4: Customer Relationships & Channels -->
+                                <div class="space-y-4 flex flex-col">
+                                    <div class="bg-purple-50/60 p-4 rounded-xl border border-purple-200 space-y-2 flex-1">
+                                        <div class="flex items-center gap-2 font-bold text-purple-900">
+                                            <i class="fa-solid fa-heart"></i>
+                                            <h4>4. Customer Relationships</h4>
+                                        </div>
+                                        <ul class="list-disc pl-4 text-slate-700 space-y-1 leading-relaxed">
+                                            <li>Pendampingan awal branding</li>
+                                            <li>Konsultasi berkala via WA</li>
+                                            <li>Panduan penggunaan AI</li>
+                                            <li>Komunitas Pembelajaran UMKM</li>
+                                        </ul>
+                                    </div>
+                                    <div class="bg-teal-50/60 p-4 rounded-xl border border-teal-200 space-y-2 flex-1">
+                                        <div class="flex items-center gap-2 font-bold text-teal-900">
+                                            <i class="fa-solid fa-bullhorn"></i>
+                                            <h4>7. Channels</h4>
+                                        </div>
+                                        <ul class="list-disc pl-4 text-slate-700 space-y-1 leading-relaxed">
+                                            <li>Instagram, TikTok, Facebook</li>
+                                            <li>WhatsApp Business Direct</li>
+                                            <li>Marketplace Local & Global</li>
+                                            <li>Website Official Platform</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <!-- Col 5: Customer Segments -->
+                                <div class="bg-rose-50/60 p-4 rounded-xl border border-rose-200 space-y-2">
+                                    <div class="flex items-center gap-2 font-bold text-rose-900">
+                                        <i class="fa-solid fa-users"></i>
+                                        <h4>5. Customer Segments</h4>
+                                    </div>
+                                    <ul class="list-disc pl-4 text-slate-700 space-y-1 leading-relaxed">
+                                        <li>UMKM Mikro & Kecil di DIY</li>
+                                        <li>Pelaku Usaha Kuliner Tradisional</li>
+                                        <li>Pengrajin Kerajinan Handcrafted</li>
+                                        <li>Produsen Fashion & Batik Lokal</li>
+                                        <li>Wirausaha Muda Jogja</li>
+                                    </ul>
+                                </div>
+
+                            </div>
+
+                            <!-- Bottom Rows: Cost Structure & Revenue Streams -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs pt-2">
+                                <div class="bg-slate-100 p-4 rounded-xl border border-slate-300 space-y-2">
+                                    <div class="flex items-center gap-2 font-bold text-slate-800">
+                                        <i class="fa-solid fa-wallet"></i>
+                                        <h4>8. Cost Structure</h4>
+                                    </div>
+                                    <p class="text-slate-600 leading-relaxed">Biaya Internet & Server Cloud, Lisensi Aplikasi AI, Desain Visual, Produksi Konten, Pelatihan UMKM, serta Operasional Iklan Pemasaran.</p>
+                                </div>
+                                <div class="bg-slate-100 p-4 rounded-xl border border-slate-300 space-y-2">
+                                    <div class="flex items-center gap-2 font-bold text-slate-800">
+                                        <i class="fa-solid fa-coins"></i>
+                                        <h4>9. Revenue Streams</h4>
+                                    </div>
+                                    <p class="text-slate-600 leading-relaxed">Paket Jasa Branding AI, Pembuatan Konten Eksklusif, Pendampingan Bulanan Usaha, Pelatihan AI UMKM, dan Layanan Konsultasi Pemasaran Khusus.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- 9. VIEW PANDUAN & KONSULTASI WA -->
+                    <div id="view-help" class="dashboard-page space-y-6 hidden">
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+                            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-slate-100 pb-5">
+                                <div>
+                                    <h2 class="text-xl font-bold text-slate-800">Panduan & Konsultasi Branding</h2>
+                                    <p class="text-slate-500 text-xs">Bantuan praktis dan layanan konsultasi langsung untuk memajukan UMKM Anda.</p>
+                                </div>
+                                <a id="wa-consult-btn" href="https://wa.me/6281234567890?text=Halo%20Tim%20Jogja%20Smart%20Branding,%20saya%20ingin%20konsultasi%20branding" target="_blank" class="px-5 py-3 bg-green-600 hover:bg-green-700 text-white rounded-xl font-bold text-xs shadow-md transition flex items-center gap-2">
+                                    <i class="fa-brands fa-whatsapp text-lg"></i> Konsultasi via WhatsApp
+                                </a>
+                            </div>
+
+                            <!-- Guides Accordion/List -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
+                                    <h4 class="font-bold text-slate-800 text-sm flex items-center gap-2">
+                                        <i class="fa-solid fa-lightbulb text-amber-500"></i> Cara Menentukan Identitas Merek
+                                    </h4>
+                                    <p class="text-xs text-slate-600 leading-relaxed">Fokus pada cerita unik produk, nilai keotentikan budaya Jogja, serta target konsumen yang spesifik.</p>
+                                </div>
+                                <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
+                                    <h4 class="font-bold text-slate-800 text-sm flex items-center gap-2">
+                                        <i class="fa-solid fa-camera text-blue-500"></i> Tips Foto Produk Berkualitas
+                                    </h4>
+                                    <p class="text-xs text-slate-600 leading-relaxed">Gunakan pencahayaan alami (pagi/sore hari), latar belakang bersih netral, dan tampilkan detail tekstur produk.</p>
+                                </div>
+                                <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
+                                    <h4 class="font-bold text-slate-800 text-sm flex items-center gap-2">
+                                        <i class="fa-solid fa-pen-fancy text-emerald-500"></i> Panduan Membuat Konten Promosi
+                                    </h4>
+                                    <p class="text-xs text-slate-600 leading-relaxed">Gunakan rumus Hook + Story + Call to Action (CTA) agar audiens tertarik membeli produk secara emosional.</p>
+                                </div>
+                                <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
+                                    <h4 class="font-bold text-slate-800 text-sm flex items-center gap-2">
+                                        <i class="fa-solid fa-robot text-purple-500"></i> Tips Optimalisasi AI Platform
+                                    </h4>
+                                    <p class="text-xs text-slate-600 leading-relaxed">Berikan input keunggulan produk selengkap mungkin di form AI Assistant untuk hasil rekomendasi yang semakin presisi.</p>
+                                </div>
+                            </div>
+
+                            <!-- FAQ Section -->
+                            <div class="space-y-4 pt-4">
+                                <h3 class="font-bold text-slate-800 text-sm">Pertanyaan Sering Diajukan (FAQ)</h3>
+                                <div class="space-y-3 text-xs">
+                                    <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200">
+                                        <p class="font-bold text-slate-800">Apakah platform ini gratis untuk UMKM DIY?</p>
+                                        <p class="text-slate-600 mt-1">Ya, fitur dasar AI Assistant dan Katalog dapat diakses gratis untuk mendukung pertumbuhan wirausaha lokal.</p>
+                                    </div>
+                                    <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200">
+                                        <p class="font-bold text-slate-800">Bagaimana cara menyalin hasil konten ke sosial media?</p>
+                                        <p class="text-slate-600 mt-1">Cukup tekan tombol "Salin Konten" pada kotak hasil AI dan Anda dapat langsung menempelkannya di aplikasi Instagram atau WhatsApp.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </main>
+        </div>
+    </div>
+
+
+    <!-- ==================== MODALS ==================== -->
+
+    <!-- AUTH MODAL (LOGIN / REGISTER) -->
+    <div id="auth-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+        <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-100 overflow-hidden relative transform transition-all">
+            <!-- Close Button -->
+            <button onclick="closeAuthModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 p-1">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+
+            <!-- Modal Header Tabs -->
+            <div class="flex border-b border-slate-100 bg-slate-50/50">
+                <button id="tab-login" onclick="switchAuthTab('login')" class="flex-1 py-4 text-xs font-bold text-center border-b-2 border-brand-primary text-brand-primary">
+                    Masuk Akun
+                </button>
+                <button id="tab-register" onclick="switchAuthTab('register')" class="flex-1 py-4 text-xs font-bold text-center border-b-2 border-transparent text-slate-400 hover:text-slate-600">
+                    Daftar UMKM Baru
+                </button>
+            </div>
+
+            <div class="p-6">
+                <!-- LOGIN FORM -->
+                <form id="form-login" onsubmit="handleLoginSubmit(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Email</label>
+                        <input type="email" id="login-email" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-brand-primary outline-none" placeholder="nama@umkmjogja.id">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Kata Sandi</label>
+                        <input type="password" id="login-password" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-brand-primary outline-none" placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="w-full py-3 bg-brand-primary hover:bg-brand-dark text-white rounded-xl font-bold text-xs shadow-md transition">
+                        Masuk Ke Dashboard
+                    </button>
+                </form>
+
+                <!-- REGISTER FORM -->
+                <form id="form-register" onsubmit="handleRegisterSubmit(event)" class="space-y-3 hidden">
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Nama Pemilik</label>
+                            <input type="text" id="reg-owner" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-brand-primary outline-none" placeholder="Siti Rahma">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Nama Usaha</label>
+                            <input type="text" id="reg-business" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-brand-primary outline-none" placeholder="Batik Jogja">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Email</label>
+                        <input type="email" id="reg-email" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-brand-primary outline-none" placeholder="siti@gmail.com">
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">No. WhatsApp</label>
+                            <input type="tel" id="reg-wa" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-brand-primary outline-none" placeholder="08123456789">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Jenis Usaha</label>
+                            <select id="reg-category" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-brand-primary outline-none">
+                                <option value="Kuliner">Kuliner</option>
+                                <option value="Fashion">Fashion</option>
+                                <option value="Kerajinan">Kerajinan (Craft)</option>
+                                <option value="Lainnya">Lainnya</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Kata Sandi</label>
+                        <input type="password" id="reg-password" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-brand-primary outline-none" placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="w-full py-3 bg-brand-primary hover:bg-brand-dark text-white rounded-xl font-bold text-xs shadow-md transition mt-2">
+                        Daftar & Buat Akun
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- PRODUCT CRUD MODAL -->
+    <div id="product-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+        <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl border border-slate-100 overflow-hidden relative">
+            <div class="p-5 border-b border-slate-100 flex justify-between items-center bg-slate-50">
+                <h3 id="product-modal-title" class="font-bold text-sm text-slate-800">Tambah Produk Baru</h3>
+                <button onclick="closeProductModal()" class="text-slate-400 hover:text-slate-600">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <form id="form-product" onsubmit="handleSaveProduct(event)" class="p-6 space-y-4">
+                <input type="hidden" id="prod-id">
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Nama Produk</label>
+                        <input type="text" id="prod-name" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-brand-primary outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Harga Produk (Rp)</label>
+                        <input type="number" id="prod-price" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-brand-primary outline-none" placeholder="35000">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Kategori</label>
+                        <select id="prod-category" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-brand-primary outline-none">
+                            <option value="Kuliner">Kuliner</option>
+                            <option value="Fashion">Fashion</option>
+                            <option value="Kerajinan">Kerajinan (Craft)</option>
+                            <option value="Lainnya">Lainnya</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">URL Foto (Optional)</label>
+                        <input type="text" id="prod-image" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-brand-primary outline-none" placeholder="https://placehold.co/400">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Keunggulan Produk</label>
+                    <input type="text" id="prod-strength" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-brand-primary outline-none" placeholder="Contoh: Tanpa bahan pengawet, stok terbatas">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Deskripsi Produk</label>
+                    <textarea id="prod-desc" rows="3" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-brand-primary outline-none"></textarea>
+                </div>
+                <div class="flex justify-end gap-3 pt-2">
+                    <button type="button" onclick="closeProductModal()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-semibold">Batal</button>
+                    <button type="submit" class="px-5 py-2 bg-brand-primary hover:bg-brand-dark text-white rounded-xl text-xs font-bold shadow">Simpan Produk</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        /* ==================== STATE MANAGEMENT & LOCAL STORAGE ==================== */
+        const STORAGE_KEY_USER = 'jsb_user_session';
+        const STORAGE_KEY_PRODUCTS = 'jsb_products';
+        const STORAGE_KEY_HISTORY = 'jsb_ai_history';
+        const STORAGE_KEY_BRANDING = 'jsb_branding_result';
+
+        let currentUser = null;
+        let productsData = [];
+        let historyData = [];
+        let currentBrandingResult = null;
+
+        // Initialize App on DOM Load
+        window.onload = function() {
+            loadStoredData();
+            checkAuthSession();
+        };
+
+        function loadStoredData() {
+            // Load User Session
+            const savedUser = localStorage.getItem(STORAGE_KEY_USER);
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+            }
+
+            // Load Products
+            const savedProducts = localStorage.getItem(STORAGE_KEY_PRODUCTS);
+            if (savedProducts) {
+                productsData = JSON.parse(savedProducts);
+            } else {
+                // Default sample data for DIY UMKM
+                productsData = [
+                    {
+                        id: 'p1',
+                        name: 'Gudeg Kaleng Otentik',
+                        price: 45000,
+                        category: 'Kuliner',
+                        image: 'https://placehold.co/400x300/164E3D/ffffff?text=Gudeg+Jogja',
+                        strength: 'Tahan 1 tahun, tanpa pengawet sintesis',
+                        desc: 'Gudeg khas Malioboro yang dikemas secara higienis dalam kaleng steril, siap dinikmati kapan saja.'
+                    },
+                    {
+                        id: 'p2',
+                        name: 'Kemeja Batik Lurik Kasual',
+                        price: 185000,
+                        category: 'Fashion',
+                        image: 'https://placehold.co/400x300/0F382C/ffffff?text=Batik+Lurik',
+                        strength: '100% Tenun ATBM Halus, Adem',
+                        desc: 'Kemeja pria bermotif lurik Jogja kontemporer dengan bahan katun premium yang cocok untuk acara formal maupun santai.'
+                    }
+                ];
+                saveProductsToStorage();
+            }
+
+            // Load AI History
+            const savedHistory = localStorage.getItem(STORAGE_KEY_HISTORY);
+            if (savedHistory) {
+                historyData = JSON.parse(savedHistory);
+            }
+
+            // Load Last Branding Result
+            const savedBranding = localStorage.getItem(STORAGE_KEY_BRANDING);
+            if (savedBranding) {
+                currentBrandingResult = JSON.parse(savedBranding);
+            }
+        }
+
+        function saveUserToStorage() {
+            if (currentUser) {
+                localStorage.setItem(STORAGE_KEY_USER, JSON.stringify(currentUser));
+            } else {
+                localStorage.removeItem(STORAGE_KEY_USER);
+            }
+        }
+
+        function saveProductsToStorage() {
+            localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(productsData));
+        }
+
+        function saveHistoryToStorage() {
+            localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(historyData));
+        }
+
+        function saveBrandingToStorage() {
+            if (currentBrandingResult) {
+                localStorage.setItem(STORAGE_KEY_BRANDING, JSON.stringify(currentBrandingResult));
+            }
+        }
+
+        /* ==================== ROUTING & VIEW CONTROLLER ==================== */
+        function navigateTo(targetView) {
+            // Check auth guard for dashboard pages
+            if (targetView !== 'landing' && targetView !== 'bmc' && !currentUser) {
+                showToast('Silakan masuk atau daftar terlebih dahulu.', 'warning');
+                openAuthModal('login');
+                return;
+            }
+
+            const landingView = document.getElementById('view-landing');
+            const dashboardWrapper = document.getElementById('app-dashboard-wrapper');
+            const dashboardPages = document.querySelectorAll('.dashboard-page');
+
+            // Reset active sidebar highlights
+            document.querySelectorAll('.sidebar-btn').forEach(btn => btn.classList.remove('sidebar-item-active'));
+
+            if (targetView === 'landing') {
+                landingView.classList.remove('hidden');
+                dashboardWrapper.classList.add('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                return;
+            }
+
+            // If navigating to Dashboard or its inner views
+            landingView.classList.add('hidden');
+            dashboardWrapper.classList.remove('hidden');
+
+            dashboardPages.forEach(page => page.classList.add('hidden'));
+
+            const activePage = document.getElementById(`view-${targetView}`);
+            if (activePage) {
+                activePage.classList.remove('hidden');
+            }
+
+            // Set active sidebar item
+            const activeNavBtn = document.getElementById(`nav-${targetView}`);
+            if (activeNavBtn) {
+                activeNavBtn.classList.add('sidebar-item-active');
+            }
+
+            // Update Header Title
+            const titles = {
+                'dashboard': 'Dashboard Utama',
+                'ai-branding': 'AI Branding Assistant',
+                'ai-content': 'AI Content Creator',
+                'products': 'Katalog Produk Digital',
+                'marketing': 'Strategi Pemasaran AI',
+                'progress': 'Branding Progress',
+                'profile': 'Profil Bisnis UMKM',
+                'bmc': 'Business Model Canvas',
+                'help': 'Panduan & Konsultasi WA'
+            };
+            document.getElementById('page-title').innerText = titles[targetView] || 'Dashboard';
+
+            // Trigger specific page renders
+            if (targetView === 'dashboard') renderDashboardView();
+            if (targetView === 'products') renderProductCatalog();
+            if (targetView === 'marketing') renderMarketingStrategy();
+            if (targetView === 'progress') renderBrandingProgress();
+            if (targetView === 'profile') populateProfileForm();
+            if (targetView === 'ai-branding' && currentBrandingResult) renderBrandingResultUI(currentBrandingResult);
+
+            // Auto close sidebar on mobile after navigation
+            if (window.innerWidth < 768) {
+                const sidebar = document.getElementById('sidebar');
+                sidebar.classList.add('hidden');
+            }
+        }
+
+        function toggleSidebarMobile() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('hidden');
+        }
+
+        /* ==================== AUTHENTICATION SYSTEM ==================== */
+        function checkAuthSession() {
+            if (currentUser) {
+                updateUserUIHeader();
+                navigateTo('dashboard');
+            } else {
+                navigateTo('landing');
+            }
+        }
+
+        function openAuthModal(defaultTab = 'login') {
+            switchAuthTab(defaultTab);
+            document.getElementById('auth-modal').classList.remove('hidden');
+        }
+
+        function closeAuthModal() {
+            document.getElementById('auth-modal').classList.add('hidden');
+        }
+
+        function switchAuthTab(tab) {
+            const loginForm = document.getElementById('form-login');
+            const registerForm = document.getElementById('form-register');
+            const tabLogin = document.getElementById('tab-login');
+            const tabRegister = document.getElementById('tab-register');
+
+            if (tab === 'login') {
+                loginForm.classList.remove('hidden');
+                registerForm.classList.add('hidden');
+                tabLogin.className = "flex-1 py-4 text-xs font-bold text-center border-b-2 border-brand-primary text-brand-primary";
+                tabRegister.className = "flex-1 py-4 text-xs font-bold text-center border-b-2 border-transparent text-slate-400 hover:text-slate-600";
+            } else {
+                loginForm.classList.add('hidden');
+                registerForm.classList.remove('hidden');
+                tabRegister.className = "flex-1 py-4 text-xs font-bold text-center border-b-2 border-brand-primary text-brand-primary";
+                tabLogin.className = "flex-1 py-4 text-xs font-bold text-center border-b-2 border-transparent text-slate-400 hover:text-slate-600";
+            }
+        }
+
+        function handleLoginSubmit(e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            
+            // Fast login demo handler
+            currentUser = {
+                ownerName: 'Pelaku UMKM Jogja',
+                businessName: 'Usaha Kita DIY',
+                email: email,
+                waNumber: '081234567890',
+                category: 'Kuliner',
+                address: 'Yogyakarta, DIY',
+                desc: 'Usaha lokal berkualitas khas Daerah Istimewa Yogyakarta.'
+            };
+
+            saveUserToStorage();
+            updateUserUIHeader();
+            closeAuthModal();
+            showToast('Selamat datang kembali! Berhasil masuk.', 'success');
+            navigateTo('dashboard');
+        }
+
+        function handleRegisterSubmit(e) {
+            e.preventDefault();
+            currentUser = {
+                ownerName: document.getElementById('reg-owner').value,
+                businessName: document.getElementById('reg-business').value,
+                email: document.getElementById('reg-email').value,
+                waNumber: document.getElementById('reg-wa').value,
+                category: document.getElementById('reg-category').value,
+                address: 'Yogyakarta, DIY',
+                desc: 'Usaha lokal inovatif Yogyakarta.'
+            };
+
+            saveUserToStorage();
+            updateUserUIHeader();
+            closeAuthModal();
+            showToast('Registrasi berhasil! Akun Anda telah aktif.', 'success');
+            navigateTo('dashboard');
+        }
+
+        function handleLogout() {
+            currentUser = null;
+            saveUserToStorage();
+            showToast('Anda telah keluar dari akun.', 'info');
+            navigateTo('landing');
+        }
+
+        function updateUserUIHeader() {
+            if (!currentUser) return;
+            
+            const initials = currentUser.ownerName.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+            document.getElementById('sidebar-user-avatar').innerText = initials || 'UM';
+            document.getElementById('sidebar-user-name').innerText = currentUser.ownerName;
+            document.getElementById('sidebar-business-name').innerText = currentUser.businessName;
+            document.getElementById('header-category-badge').innerText = `Sektor: ${currentUser.category}`;
+
+            // Sync WA consultation link with user info
+            const waText = encodeURIComponent(`Halo Tim Jogja Smart Branding, saya ${currentUser.ownerName} dari ${currentUser.businessName} (${currentUser.category}) ingin berkonsultasi.`);
+            document.getElementById('wa-consult-btn').href = `https://wa.me/6281234567890?text=${waText}`;
+        }
+
+
+        /* ==================== DASHBOARD VIEW RENDERER ==================== */
+        function renderDashboardView() {
+            if (!currentUser) return;
+
+            document.getElementById('dash-greeting').innerText = `Halo, ${currentUser.ownerName}!`;
+            document.getElementById('dash-business-name-badge').innerText = currentUser.businessName;
+
+            // Stats
+            document.getElementById('dash-stat-products').innerText = productsData.length;
+            document.getElementById('dash-stat-contents').innerText = historyData.length;
+
+            // Progress Calc
+            let score = 20; // base score for auth
+            if (productsData.length > 0) score += 40;
+            if (historyData.length > 0) score += 40;
+            
+            document.getElementById('dash-progress-text').innerText = `${score}%`;
+            document.getElementById('dash-progress-bar').style.width = `${score}%`;
+
+            // History Table Render
+            const tbody = document.getElementById('dash-history-table');
+            tbody.innerHTML = '';
+
+            if (historyData.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="4" class="p-6 text-center text-slate-400">
+                            Belum ada riwayat konten. Gunakan fitur AI untuk membuat konten pertama Anda!
+                        </td>
+                    </tr>
+                `;
+            } else {
+                historyData.slice(0, 5).forEach(item => {
+                    const tr = document.createElement('tr');
+                    tr.className = 'border-b border-slate-100 hover:bg-slate-50/50';
+                    tr.innerHTML = `
+                        <td class="p-3.5 font-bold text-slate-800">${item.type}</td>
+                        <td class="p-3.5 max-w-xs truncate text-slate-600">${item.content}</td>
+                        <td class="p-3.5 text-slate-400">${item.date}</td>
+                        <td class="p-3.5 text-right">
+                            <button onclick="copyToClipboardText('${escapeJS(item.content)}')" class="text-brand-light hover:text-brand-dark font-semibold">
+                                <i class="fa-regular fa-copy"></i> Salin
+                            </button>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            }
+        }
+
+
+        /* ==================== DYNAMIC SIMULATION AI BRANDING ASSISTANT ==================== */
+        function handleGenerateBranding(e) {
+            e.preventDefault();
+            const btn = document.getElementById('btn-generate-branding');
+            btn.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i> Memproses AI...`;
+            btn.disabled = true;
+
+            const name = document.getElementById('ai-brand-name').value;
+            const cat = document.getElementById('ai-brand-category').value;
+            const target = document.getElementById('ai-brand-target').value;
+            const vibe = document.getElementById('ai-brand-vibe').value;
+            const strengths = document.getElementById('ai-brand-strengths').value;
+
+            // Dynamic rule simulation logic
+            setTimeout(() => {
+                let altNames = [], slogan = "", usp = "", concept = "", colors = [], desc = "";
+
+                if (cat === 'Kuliner') {
+                    altNames = [`Omah ${name}`, `${name} Otentik Jogja`, `Dapur Kuno ${name}`];
+                    slogan = `"Cita Rasa Tradisional Jogja, Kelezatan Istimewa Setiap Saat."`;
+                    usp = `Dibuat dengan rempah pilihan khas Mataram tanpa bahan pengawet, siap dalam kemasan higienis modern.`;
+                    concept = `Visual hangat nan ramah menggambarkan kehangatan tradisi kuliner Yogyakarta dengan sentuhan kemasan ramah lingkungan.`;
+                    colors = ['#164E3D', '#D97706', '#F59E0B', '#FEF3C7'];
+                    desc = `${name} merupakan sajian kuliner khas Yogyakarta yang menyadurkan kualitas keotentikan rasa bagi ${target}.`;
+                } else if (cat === 'Fashion') {
+                    altNames = [`${name} Craftwear`, `Lurik ${name} Studio`, `Batik Atelier ${name}`];
+                    slogan = `"Wastra Tradisi, Gaya Modern Yogyakarta."`;
+                    usp = `Perpaduan kain tenun tradisional berkategori kontemporer yang nyaman dan elegan untuk aktivitas harian.`;
+                    concept = `Desain mengusung estetika minimalis modern namun tetap mempertahankan nilai warisan budaya kerajinan tekstil Jogja.`;
+                    colors = ['#0F382C', '#2D8A6E', '#94A3B8', '#E2E8F0'];
+                    desc = `Produk fashion bertema ${vibe} yang dirancang khusus untuk memenuhi standar gaya hidup ${target}.`;
+                } else {
+                    altNames = [`Griya Craft ${name}`, `${name} Handcrafted`, `Artisan ${name} Jogja`];
+                    slogan = `"Karya Seni Tangan, Sentuhan Keindahan Otentik."`;
+                    usp = `100% buatan tangan (handmade) oleh pengrajin lokal berbakat dengan detail kearifan lokal.`;
+                    concept = `Konsep etnik alami yang menyoroti ketelitian karya seni serta keberlanjutan bahan lokal pilihan.`;
+                    colors = ['#78350F', '#B45309', '#D97706', '#FEF3C7'];
+                    desc = `Kerajinan seni bernilai tinggi khas Yogyakarta yang memancarkan estetika keindahan bagi ${target}.`;
+                }
+
+                currentBrandingResult = {
+                    name, cat, target, altNames, slogan, usp, concept, colors, desc
+                };
+
+                saveBrandingToStorage();
+                renderBrandingResultUI(currentBrandingResult);
+
+                // Add to history
+                historyData.unshift({
+                    type: 'AI Branding Strategy',
+                    content: `${name} — ${slogan}`,
+                    date: new Date().toLocaleDateString('id-ID')
+                });
+                saveHistoryToStorage();
+
+                btn.innerHTML = `<i class="fa-solid fa-wand-magic-sparkles text-brand-accent"></i> Generate Branding`;
+                btn.disabled = false;
+                showToast('Rekomendasi Branding AI berhasil dibuat!', 'success');
+            }, 1000);
+        }
+
+        function renderBrandingResultUI(res) {
+            const box = document.getElementById('ai-branding-result-box');
+            box.classList.remove('hidden');
+
+            document.getElementById('res-brand-names').innerText = res.altNames.join(' | ');
+            document.getElementById('res-brand-slogan').innerText = res.slogan;
+            document.getElementById('res-brand-usp').innerText = res.usp;
+            document.getElementById('res-brand-concept').innerText = res.concept;
+            document.getElementById('res-brand-desc').innerText = res.desc;
+
+            // Color Swatches
+            const colorContainer = document.getElementById('res-brand-colors');
+            colorContainer.innerHTML = '';
+            res.colors.forEach(hex => {
+                const swatch = document.createElement('div');
+                swatch.className = 'flex items-center gap-1.5 bg-white p-1.5 rounded-lg border border-slate-200 text-[10px] font-mono shadow-sm';
+                swatch.innerHTML = `
+                    <span class="w-5 h-5 rounded-md shadow-inner" style="background-color: ${hex}"></span>
+                    <span class="text-slate-700">${hex}</span>
+                `;
+                colorContainer.appendChild(swatch);
+            });
+        }
+
+        function copyBrandingResult() {
+            if (!currentBrandingResult) return;
+            const text = `
+BRANDING RECOMMENDATION: ${currentBrandingResult.name}
+----------------------------------------
+Slogan: ${currentBrandingResult.slogan}
+Ide Nama: ${currentBrandingResult.altNames.join(', ')}
+USP: ${currentBrandingResult.usp}
+Konsep Merek: ${currentBrandingResult.concept}
+Deskripsi: ${currentBrandingResult.desc}
+            `.trim();
+            copyToClipboardText(text);
+        }
+
+        function exportBrandingTXT() {
+            if (!currentBrandingResult) return;
+            const text = `
+JOGJA SMART BRANDING — HASIL AI
+========================================
+Nama Usaha: ${currentBrandingResult.name}
+Kategori: ${currentBrandingResult.cat}
+Slogan: ${currentBrandingResult.slogan}
+Keunikan (USP): ${currentBrandingResult.usp}
+Konsep Visual: ${currentBrandingResult.concept}
+Palet Warna: ${currentBrandingResult.colors.join(', ')}
+Deskripsi Produk: ${currentBrandingResult.desc}
+            `.trim();
+
+            const blob = new Blob([text], { type: 'text/plain' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `Branding_${currentBrandingResult.name.replace(/\s+/g, '_')}.txt`;
+            a.click();
+            showToast('File TXT berhasil diunduh.', 'success');
+        }
+
+
+        /* ==================== DYNAMIC SIMULATION AI CONTENT CREATOR ==================== */
+        function handleGenerateContent(e) {
+            e.preventDefault();
+            const type = document.getElementById('ai-content-type').value;
+            const product = document.getElementById('ai-content-product').value;
+            const goal = document.getElementById('ai-content-goal').value;
+
+            let output = "";
+
+            if (type === 'ig_caption') {
+                output = `✨ Kualitas Otentik Jogja untuk Anda! ✨\n\nLagi cari ${product} yang unik dan berkualitas? Kenapa harus bingung, kami hadir membawa solusi istimewa!\n\n💡 Highlight Utama:\n- ${goal}\n- Garansi Mutu & Pelayanan Ramah\n\nYuk segera diorder sebelum kehabisan stok! Klik link di bio untuk pemesanan langsung via WhatsApp. 📲\n\n#KulinerJogja #BatikJogja #UMKMJogja #JogjaSmartBranding #OlehOlehJogja #ProdukLokal`;
+            } else if (type === 'tiktok_script') {
+                output = `🎬 SCRIPT VIDEO TIKTOK / REELS (15 Detik)\n----------------------------------------\n[00:00 - 00:03] HOOK: "Pernah ga sih kalian bingung nyari ${product} yang bener-bener otentik di Jogja?"\n[00:03 - 00:08] BODY: "Nah, ini dia rahasianya! Dibuat langsung dengan keunggulan ${goal}."\n[00:08 - 00:15] CALL TO ACTION: "Penasaran? Langsung cek keranjang kuning atau klik link di bio sekarang ya!"`;
+            } else if (type === 'wa_promo') {
+                output = `Sampurasun / Sugeng Prawuh Kak! 😃\n\nAda kabar gembira dari *${currentUser ? currentUser.businessName : 'Usaha Kami'}*!\nNikmati promo istimewa *${product}* khusus hari ini.\n\n🔥 Keuntungan Spesial:\n👉 ${goal}\n\nPesan sekarang sebelum promo berakhir! Reply pesan WA ini untuk langsung order ya Kak. Terimakasih! 🙏`;
+            } else if (type === 'product_desc') {
+                output = `DESKRIPSI PRODUK TOKO ONLINE:\n\n${product} hadir sebagai pilihan terbaik untuk Anda yang mengutamakan kualitas dan estetika khas Yogyakarta.\n\nSpesifikasi & Keunggulan:\n• ${goal}\n• Dikerjakan secara higienis dan profesional.\n• Cocok dijadikan hadiah maupun penggunaan pribadi.\n\nDapatkan produk original hanya di toko resmi kami!`;
+            } else {
+                output = `IDE KONTEN VIDEO PROMOSI:\n1. Konsep "Behind The Scenes": Tampilkan proses pembuatan ${product} secara detail.\n2. Konsep "Customer Reaction": Rekam reaksi konsumen saat mencoba keunggulan ${goal}.\n3. Konsep "Problem Solution": Tunjukkan bagaimana ${product} menyelesaikan masalah harian konsumen.`;
+            }
+
+            document.getElementById('res-content-title').innerText = `Hasil Copywriting: ${type.toUpperCase().replace('_', ' ')}`;
+            document.getElementById('res-content-text').value = output;
+            document.getElementById('ai-content-result-box').classList.remove('hidden');
+
+            // Save to history
+            historyData.unshift({
+                type: type.toUpperCase(),
+                content: output.substring(0, 80) + '...',
+                date: new Date().toLocaleDateString('id-ID')
+            });
+            saveHistoryToStorage();
+            showToast('Konten promosi AI berhasil dibuat!', 'success');
+        }
+
+        function copyContentResult() {
+            const txt = document.getElementById('res-content-text').value;
+            copyToClipboardText(txt);
+        }
+
+
+        /* ==================== PRODUCT CATALOG (CRUD) ==================== */
+        function renderProductCatalog() {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = '';
+
+            if (productsData.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-white p-12 rounded-2xl border border-slate-200 text-center space-y-3">
+                        <div class="w-16 h-16 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center text-2xl mx-auto">
+                            <i class="fa-solid fa-box-open"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-700 text-base">Belum Ada Produk di Katalog</h4>
+                        <p class="text-xs text-slate-500 max-w-sm mx-auto">Mulai tambahkan daftar produk usaha Anda untuk memudahkan promosi dan pembuatan materi AI.</p>
+                        <button onclick="openProductModal()" class="px-4 py-2 bg-brand-primary text-white text-xs font-bold rounded-xl shadow">
+                            + Tambah Produk Pertama
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            productsData.forEach(p => {
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden hover:shadow-md transition flex flex-col justify-between';
+                card.innerHTML = `
+                    <div>
+                        <div class="h-44 bg-slate-100 overflow-hidden relative">
+                            <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x300/164E3D/ffffff?text=Produk+UMKM'">
+                            <span class="absolute top-3 right-3 px-2.5 py-1 bg-white/90 backdrop-blur-md rounded-full text-[10px] font-bold text-brand-dark shadow-sm">
+                                ${p.category}
+                            </span>
+                        </div>
+                        <div class="p-4 space-y-2">
+                            <h3 class="font-bold text-sm text-slate-800">${p.name}</h3>
+                            <p class="text-xs font-extrabold text-brand-light">Rp ${Number(p.price).toLocaleString('id-ID')}</p>
+                            <p class="text-[11px] text-slate-500 line-clamp-2">${p.desc}</p>
+                        </div>
+                    </div>
+                    <div class="p-4 pt-0 border-t border-slate-100 mt-2 flex items-center justify-between text-xs">
+                        <span class="text-[10px] text-amber-600 font-semibold truncate max-w-[140px]"><i class="fa-solid fa-star mr-1"></i>${p.strength || 'Produk Unggulan'}</span>
+                        <div class="flex items-center gap-1">
+                            <button onclick="editProduct('${p.id}')" class="p-1.5 text-slate-500 hover:text-brand-primary">
+                                <i class="fa-solid fa-pen-to-square"></i>
+                            </button>
+                            <button onclick="deleteProduct('${p.id}')" class="p-1.5 text-slate-500 hover:text-red-600">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function openProductModal(prodId = null) {
+            document.getElementById('form-product').reset();
+            document.getElementById('prod-id').value = '';
+            document.getElementById('product-modal-title').innerText = 'Tambah Produk Baru';
+
+            if (prodId) {
+                const p = productsData.find(item => item.id === prodId);
+                if (p) {
+                    document.getElementById('prod-id').value = p.id;
+                    document.getElementById('prod-name').value = p.name;
+                    document.getElementById('prod-price').value = p.price;
+                    document.getElementById('prod-category').value = p.category;
+                    document.getElementById('prod-image').value = p.image;
+                    document.getElementById('prod-strength').value = p.strength || '';
+                    document.getElementById('prod-desc').value = p.desc;
+                    document.getElementById('product-modal-title').innerText = 'Edit Produk';
+                }
+            }
+
+            document.getElementById('product-modal').classList.remove('hidden');
+        }
+
+        function closeProductModal() {
+            document.getElementById('product-modal').classList.add('hidden');
+        }
+
+        function handleSaveProduct(e) {
+            e.preventDefault();
+            const id = document.getElementById('prod-id').value;
+            const name = document.getElementById('prod-name').value;
+            const price = document.getElementById('prod-price').value;
+            const category = document.getElementById('prod-category').value;
+            const image = document.getElementById('prod-image').value || 'https://placehold.co/400x300/164E3D/ffffff?text=Produk+UMKM';
+            const strength = document.getElementById('prod-strength').value;
+            const desc = document.getElementById('prod-desc').value;
+
+            if (id) {
+                // Update
+                const index = productsData.findIndex(p => p.id === id);
+                if (index !== -1) {
+                    productsData[index] = { id, name, price, category, image, strength, desc };
+                    showToast('Produk berhasil diperbarui.', 'success');
+                }
+            } else {
+                // Insert
+                const newProd = {
+                    id: 'p_' + Date.now(),
+                    name, price, category, image, strength, desc
+                };
+                productsData.unshift(newProd);
+                showToast('Produk baru berhasil ditambahkan.', 'success');
+            }
+
+            saveProductsToStorage();
+            closeProductModal();
+            renderProductCatalog();
+        }
+
+        function editProduct(id) {
+            openProductModal(id);
+        }
+
+        function deleteProduct(id) {
+            if (confirm('Apakah Anda yakin ingin menghapus produk ini?')) {
+                productsData = productsData.filter(p => p.id !== id);
+                saveProductsToStorage();
+                renderProductCatalog();
+                showToast('Produk telah dihapus.', 'info');
+            }
+        }
+
+
+        /* ==================== MARKETING STRATEGY & MATRIX ==================== */
+        function renderMarketingStrategy() {
+            const cat = currentUser ? currentUser.category : 'Kuliner';
+
+            if (cat === 'Kuliner') {
+                document.getElementById('mkt-channels').innerText = 'Instagram (Visual Foodies), TikTok (Video Review Mukbang), & WhatsApp Business Broadcast.';
+                document.getElementById('mkt-promo-ideas').innerText = 'Paket Bundling Hemat, Diskon Hari Jumat Berkah, dan Voucher Gratis Ongkir Area DIY.';
+                document.getElementById('mkt-tactics').innerText = 'Gunakan foto pencahayaan tinggi, ikuti festival kuliner lokal, dan fasilitasi pendaftaran di GrabFood/GoFood.';
+            } else if (cat === 'Fashion') {
+                document.getElementById('mkt-channels').innerText = 'Instagram Reels (OOTD Batik/Lurik), Pinterest Visual, & Shopee Live Stream.';
+                document.getElementById('mkt-promo-ideas').innerText = 'Buy 2 Get 1 Accessory, Diskon Tanggal Kembar, dan Voucher Exclusive Member.';
+                document.getElementById('mkt-tactics').innerText = 'Kolaborasi dengan micro-influencer Jogja dan sertakan cerita keunikan kain khas Mataram.';
+            } else {
+                document.getElementById('mkt-channels').innerText = 'Instagram Showcase, TikTok Crafts Process, & Marketplace Tokopedia.';
+                document.getElementById('mkt-promo-ideas').innerText = 'Gratis Grafir Nama Custom, Diskon Souvenir Pernikahan, dan Cashback Kemitraan.';
+                document.getElementById('mkt-tactics').innerText = 'Tampilkan proses pembuatan buatan tangan (Handmade BTS video) yang emosional.';
+            }
+
+            // Render 7-day Matrix
+            const matrixBox = document.getElementById('mkt-calendar-matrix');
+            matrixBox.innerHTML = '';
+
+            const days = [
+                { day: 'Senin', topic: 'Motivation Hook', type: 'Foto Produk' },
+                { day: 'Selasa', topic: 'Behind The Scene', type: 'Video Reels' },
+                { day: 'Rabu', topic: 'Keunggulan / USP', type: 'Carousel Infografis' },
+                { day: 'Kamis', topic: 'Testimoni Konsumen', type: 'Story / Feed' },
+                { day: 'Jumat', topic: 'Promo Diskon Akhir Pekan', type: 'Broadcasting WA' },
+                { day: 'Sabtu', topic: 'Interactive Q&A / Live', type: 'Live Stream' },
+                { day: 'Minggu', topic: 'Edukasi Budaya / Tips', type: 'Shorts Video' }
+            ];
+
+            days.forEach(d => {
+                const card = document.createElement('div');
+                card.className = 'p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-1';
+                card.innerHTML = `
+                    <span class="font-bold text-brand-primary text-xs block">${d.day}</span>
+                    <p class="font-semibold text-slate-800 text-[11px]">${d.topic}</p>
+                    <span class="inline-block px-2 py-0.5 bg-brand-mint text-brand-dark rounded text-[10px] font-mono">${d.type}</span>
+                `;
+                matrixBox.appendChild(card);
+            });
+        }
+
+
+        /* ==================== BRANDING PROGRESS TRACKER ==================== */
+        function renderBrandingProgress() {
+            let profilePct = 40;
+            if (currentUser && currentUser.address && currentUser.desc) profilePct = 100;
+
+            document.getElementById('prog-profile-pct').innerText = `${profilePct}%`;
+            document.getElementById('prog-prod-count').innerText = `${productsData.length} Item`;
+            document.getElementById('prog-ai-count').innerText = `${historyData.length} Kali`;
+
+            const stepsBox = document.getElementById('roadmap-steps-list');
+            stepsBox.innerHTML = `
+                <div class="flex items-center gap-3 p-3 bg-green-50 rounded-xl border border-green-200 text-xs">
+                    <i class="fa-solid fa-circle-check text-green-600 text-base"></i>
+                    <div>
+                        <p class="font-bold text-green-900">1. Pendaftaran Akun UMKM</p>
+                        <p class="text-green-700">Telah selesai dan terverifikasi.</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 p-3 ${profilePct === 100 ? 'bg-green-50 border-green-200' : 'bg-amber-50 border-amber-200'} rounded-xl border text-xs">
+                    <i class="fa-solid ${profilePct === 100 ? 'fa-circle-check text-green-600' : 'fa-spinner fa-spin text-amber-600'} text-base"></i>
+                    <div>
+                        <p class="font-bold text-slate-800">2. Melengkapi Profil Usaha & WA</p>
+                        <p class="text-slate-600">${profilePct === 100 ? 'Profil usaha telah lengkap.' : 'Lengkapi deskripsi usaha Anda pada menu Profil.'}</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 p-3 ${productsData.length > 0 ? 'bg-green-50 border-green-200' : 'bg-slate-50 border-slate-200'} rounded-xl border text-xs">
+                    <i class="fa-solid ${productsData.length > 0 ? 'fa-circle-check text-green-600' : 'fa-circle text-slate-400'} text-base"></i>
+                    <div>
+                        <p class="font-bold text-slate-800">3. Mengunggah Katalog Digital</p>
+                        <p class="text-slate-600">${productsData.length} produk tersimpan di katalog.</p>
+                    </div>
+                </div>
+            `;
+        }
+
+
+        /* ==================== PROFILE FORM HANDLER ==================== */
+        function populateProfileForm() {
+            if (!currentUser) return;
+            document.getElementById('prof-owner').value = currentUser.ownerName || '';
+            document.getElementById('prof-business').value = currentUser.businessName || '';
+            document.getElementById('prof-category').value = currentUser.category || 'Kuliner';
+            document.getElementById('prof-wa').value = currentUser.waNumber || '';
+            document.getElementById('prof-address').value = currentUser.address || '';
+            document.getElementById('prof-desc').value = currentUser.desc || '';
+        }
+
+        function handleSaveProfile(e) {
+            e.preventDefault();
+            if (!currentUser) return;
+
+            currentUser.ownerName = document.getElementById('prof-owner').value;
+            currentUser.businessName = document.getElementById('prof-business').value;
+            currentUser.category = document.getElementById('prof-category').value;
+            currentUser.waNumber = document.getElementById('prof-wa').value;
+            currentUser.address = document.getElementById('prof-address').value;
+            currentUser.desc = document.getElementById('prof-desc').value;
+
+            saveUserToStorage();
+            updateUserUIHeader();
+            showToast('Profil bisnis berhasil diperbarui!', 'success');
+        }
+
+
+        /* ==================== UTILITY FUNCTIONS ==================== */
+        function copyToClipboardText(text) {
+            if (!text) return;
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            showToast('Teks berhasil disalin ke clipboard!', 'success');
+        }
+
+        function escapeJS(str) {
+            return str.replace(/'/g, "\\'").replace(/"/g, '\\"').replace(/\n/g, ' ');
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+
+            const bgColors = {
+                'success': 'bg-brand-primary text-white border-brand-accent',
+                'warning': 'bg-amber-600 text-white border-amber-300',
+                'info': 'bg-slate-800 text-white border-slate-600'
+            };
+
+            toast.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-xl text-xs font-semibold flex items-center gap-2 transform transition-all duration-300 translate-y-2 ${bgColors[type] || bgColors['info']}`;
+            toast.innerHTML = `
+                <i class="fa-solid ${type === 'success' ? 'fa-circle-check text-brand-accent' : 'fa-circle-info'} text-sm"></i>
+                <span>${message}</span>
+            `;
+
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', '-translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
